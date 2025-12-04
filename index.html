@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حجز — شفرة المستقبل</title>
+
+<style>
+body {
+  font-family: "Tajawal", sans-serif;
+  background: #f6f6f6;
+  margin: 0; padding: 20px;
+}
+.container {
+  max-width: 450px;
+  background: #fff;
+  padding: 20px;
+  margin: auto;
+  border-radius: 15px;
+  box-shadow: 0 0 10px #ddd;
+}
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+label { font-weight: bold; }
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0 15px;
+  border-radius: 8px;
+  border: 1px solid #bbb;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  padding: 13px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  background: #0070ff;
+  color: white;
+  cursor: pointer;
+}
+button:hover { background: #0057cc; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>حجز خدمة — شفرة المستقبل</h2>
+
+  <label>الاسم الجميل</label>
+  <input type="text" id="name" placeholder="اكتب اسمك" required>
+
+  <label>الدولة</label>
+  <select id="country" onchange="changePhoneLength()">
+    <option value="eg">🇪🇬 مصر</option>
+    <option value="sa">🇸🇦 السعودية</option>
+    <option value="ae">🇦🇪 الإمارات</option>
+    <option value="kw">🇰🇼 الكويت</option>
+    <option value="qa">🇶🇦 قطر</option>
+  </select>
+
+  <label>رقم الهاتف</label>
+  <input type="tel" id="phone" placeholder="رقم الهاتف">
+
+  <label>نوع الخدمة</label>
+  <select id="service">
+    <option value="نوع اخر من الخدمات ">نوع اخر من الخدمات </option>
+    <option value="برمجة  ">برمجة </option>
+    <option value="ai ">ai </option>
+    <option value=" جرافك"> جرافك</option>
+    <option value=" موقع اكتراوني"> موقع اكتراوني</option>
+    <option value="  تطوير مواقع"> تطوير مواقع </option>
+    <option value="   خدمات تقنية"> خدمات تقنية  </option>
+
+  </select>
+
+  <button onclick="sendWhatsApp()">إرسال</button>
+</div>
+
+
+<script>
+// تغيير طول رقم الهاتف حسب الدولة
+function changePhoneLength() {
+    const country = document.getElementById("country").value;
+    const phone = document.getElementById("phone");
+
+    if (country === "eg") phone.maxLength = 11;
+    if (country === "sa") phone.maxLength = 9;
+    if (country === "ae") phone.maxLength = 9;
+    if (country === "kw") phone.maxLength = 8;
+    if (country === "qa") phone.maxLength = 8;
+}
+
+// إرسال الطلب على واتساب
+function sendWhatsApp() {
+    const name = document.getElementById("name").value;
+    const country = document.getElementById("country").value;
+    const phone = document.getElementById("phone").value;
+    const service = document.getElementById("service").value;
+
+    if (!name || !phone || !service) {
+        alert("من فضلك أكمل كل البيانات.");
+        return;
+    }
+
+    const adminPhone = "201031878298"; // رقمك
+    const msg =
+`طلب حجز جديد:
+الاسم: ${name}
+الدولة: ${country}
+رقم الهاتف: ${phone}
+الخدمة المطلوبة: ${service}`;
+
+    const url = `https://wa.me/${adminPhone}?text=${encodeURIComponent(msg)}`;
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
